@@ -1,0 +1,248 @@
+import java.util.Arrays;
+
+public class ArrayUtil {
+
+    public static void printPositiveElements(int[] n) {
+        for (int num : n) {
+            if (num > 0) {
+                System.out.println(num);
+            }
+        }
+    }
+
+    public static void printReverse(short[] s) {
+        for (int i = s.length - 1; i >= 0; i--) {
+            System.out.println(s[i]);
+        }
+    }
+
+    public static void printMax(long[] l) {
+        if (l.length == 0) return;
+        long max = l[0];
+        for (int i = 1; i < l.length; i++) {
+            if (l[i] > max) {
+                max = l[i];
+            }
+        }
+        System.out.println(max);
+    }
+
+    public static void printMin(float[] f) {
+        if (f.length == 0) return;
+        float min = f[0];
+        for (int i = 1; i < f.length; i++) {
+            if (f[i] < min) {
+                min = f[i];
+            }
+        }
+        System.out.println(min);
+    }
+
+    public static void copyArray(int[] n, int[] m) {
+        int length = Math.min(n.length, m.length);
+        for (int i = 0; i < length; i++) {
+            m[i] = n[i];
+        }
+    }
+
+    public static int[] sumArrays(int[] array1, int[] array2) {
+        int[] array3 = new int[array1.length];
+        for (int i = 0; i < array1.length; i++) {
+            array3[i] = array1[i] + array2[i];
+        }
+        return array3;
+    }
+
+    public static int countOccurrences(int[] array, int k) {
+        int count = 0;
+        for (int num : array) {
+            if (num == k) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public static void printUniqueTriplets(int[] array) {
+        for (int i = 0; i < array.length - 2; i++) {
+            for (int j = i + 1; j < array.length - 1; j++) {
+                for (int k = j + 1; k < array.length; k++) {
+                    System.out.println("{" + array[i] + "," + array[j] + "," + array[k] + "}");
+                }
+            }
+        }
+    }
+
+    public static void sortDescending(int[] array) {
+        for (int i = 0; i < array.length - 1; i++) {
+            for (int j = i + 1; j < array.length; j++) {
+                if (array[i] < array[j]) {
+                    int temp = array[i];
+                    array[i] = array[j];
+                    array[j] = temp;
+                }
+            }
+        }
+    }
+
+    public static void moveOddsToEnd(int[] array) {
+        int left = 0;
+        int right = array.length - 1;
+        while (left < right) {
+            while (left < right && array[left] % 2 == 0) {
+                left++;
+            }
+            while (left < right && array[right] % 2 != 0) {
+                right--;
+            }
+            if (left < right) {
+                int temp = array[left];
+                array[left] = array[right];
+                array[right] = temp;
+                left++;
+                right--;
+            }
+        }
+    }
+
+    public static double[] removeZeros(double[] array) {
+        int count = 0;
+        for (double num : array) {
+            if (num != 0) {
+                count++;
+            }
+        }
+        double[] result = new double[count];
+        int index = 0;
+        for (double num : array) {
+            if (num != 0) {
+                result[index++] = num;
+            }
+        }
+        return result;
+    }
+
+    public static void printLongestIncreasingSubarray(int[] array) {
+        if (array.length == 0) return;
+        int maxLen = 1, currentLen = 1;
+        int maxStart = 0, currentStart = 0;
+
+        for (int i = 1; i < array.length; i++) {
+            if (array[i] >= array[i - 1]) {
+                currentLen++;
+            } else {
+                if (currentLen > maxLen) {
+                    maxLen = currentLen;
+                    maxStart = currentStart;
+                }
+                currentLen = 1;
+                currentStart = i;
+            }
+        }
+        if (currentLen > maxLen) {
+            maxLen = currentLen;
+            maxStart = currentStart;
+        }
+
+        int[] result = Arrays.copyOfRange(array, maxStart, maxStart + maxLen);
+        System.out.println(Arrays.toString(result));
+    }
+
+    public static void binaryToDecimal(int[] binaryArray) {
+        int decimal = 0;
+        for (int bit : binaryArray) {
+            decimal = decimal * 2 + bit;
+        }
+        System.out.println(decimal);
+    }
+
+    public static void printAboveMainDiagonal(int[][] matrix) {
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = i + 1; j < matrix[i].length; j++) {
+                System.out.println(matrix[i][j]);
+            }
+        }
+    }
+
+    public static void transposeMatrix(int[][] matrix) {
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = i + 1; j < matrix[i].length; j++) {
+                int temp = matrix[i][j];
+                matrix[i][j] = matrix[j][i];
+                matrix[j][i] = temp;
+            }
+        }
+    }
+
+    public static void checkEvenRowSums(int[][] matrix) {
+        for (int[] row : matrix) {
+            int sum = 0;
+            for (int num : row) {
+                sum += num;
+            }
+            if (sum % 2 != 0) {
+                System.out.println("NO");
+                return;
+            }
+        }
+        System.out.println("YES");
+    }
+
+    public static void main(String[] args) {
+        int[] n = {-3, 5, 0, 2, -1};
+        printPositiveElements(n);
+
+        short[] s = {2, 5, 7};
+        printReverse(s);
+
+        long[] l = {10L, 45L, 2L, 99L};
+        printMax(l);
+
+        float[] f = {3.5f, 1.2f, 4.8f};
+        printMin(f);
+
+        int[] m = new int[n.length];
+        copyArray(n, m);
+
+        int[] a1 = {1, 5, 6, 4, 7};
+        int[] a2 = {7, 4, 2, 3, 5};
+        System.out.println(Arrays.toString(sumArrays(a1, a2)));
+
+        int[] arr7 = {1, 5, 6, 4, 5};
+        System.out.println(countOccurrences(arr7, 5));
+
+        int[] arr8 = {1, 5, 6, 4};
+        printUniqueTriplets(arr8);
+
+        sortDescending(arr8);
+        System.out.println(Arrays.toString(arr8));
+
+        int[] arr10 = {1, 5, 6, 4, 9, 7, 1};
+        moveOddsToEnd(arr10);
+        System.out.println(Arrays.toString(arr10));
+
+        double[] arr11 = {1, 0, 6, 4, 9, 0, 0};
+        System.out.println(Arrays.toString(removeZeros(arr11)));
+
+        int[] arr12 = {1, 5, 6, 4, 9, 0, 4, 7, 7, 9, 1};
+        printLongestIncreasingSubarray(arr12);
+
+        int[] arr13 = {1, 1, 0, 0, 1, 1};
+        binaryToDecimal(arr13);
+
+        int[][] matrix = {
+            {1, -1, 0, 0},
+            {2, -2, 1, -1},
+            {9, 7, 1, -17}
+        };
+        printAboveMainDiagonal(matrix);
+        checkEvenRowSums(matrix);
+
+        int[][] sqMatrix = {
+            {1, 2, 3},
+            {4, 5, 6},
+            {7, 8, 9}
+        };
+        transposeMatrix(sqMatrix);
+    }
+}
