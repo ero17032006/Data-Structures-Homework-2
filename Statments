@@ -1,0 +1,196 @@
+```java
+import java.util.Scanner;
+
+public class StatementsUtil {
+
+    static boolean checkEven(int num) {
+        if (num % 2 == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    static String checkSign(int num) {
+        if (num > 0) {
+            return "positive";
+        } else if (num < 0) {
+            return "negative";
+        } else {
+            return "zero";
+        }
+    }
+
+    static boolean checkRange(int num) {
+        boolean firstRange = (num < 8 && num > 5);
+        boolean secondRange = (num < 20 && num > 15);
+        return firstRange || secondRange;
+    }
+
+    static boolean checkDiv5And7(int num) {
+        if (num % 5 == 0 && num % 7 == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    static boolean checkSecondDigitSeven(int num) {
+        if (num < 0) {
+            num = -num;
+        }
+        int secondDigit = (num / 10) % 10;
+        if (secondDigit == 7) {
+            return true;
+        }
+        return false;
+    }
+
+    static boolean isInsideCircle(double x, double y, double r) {
+        double centerX = 0;
+        double centerY = 5;
+        double distSq = (x - centerX) * (x - centerX) + (y - centerY) * (y - centerY);
+        return distSq <= r * r;
+    }
+
+    static int findMax(int a, int b, int c) {
+        int max = a;
+        if (b > max) {
+            max = b;
+        }
+        if (c > max) {
+            max = c;
+        }
+        return max;
+    }
+
+    static boolean checkLeapYear(int year) {
+        if (year % 400 == 0) {
+            return true;
+        }
+        if (year % 4 == 0 && year % 100 != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    static void showNumbers() {
+        for (int i = 1; i <= 200; i++) {
+            System.out.println(i);
+        }
+    }
+
+    static void showFirstDigit(int num) {
+        if (num < 0) {
+            num = -num;
+        }
+        while (num >= 10) {
+            num = num / 10;
+        }
+        System.out.println(num);
+    }
+
+    static void runLoop() {
+        int x = 1;
+        int y = 0;
+        while (x < 5 && y < 10) {
+            System.out.println(x + y);
+            x++;
+            y++;
+        }
+    }
+
+    static void drawSquare(int size) {
+        for (int row = 0; row < size; row++) {
+            String line = "";
+            for (int col = 0; col < size; col++) {
+                line = line + "*";
+            }
+            System.out.println(line);
+        }
+    }
+
+    static void sumDivBy5(Scanner in) {
+        int n = in.nextInt();
+        int sum = 0;
+        for (int i = 1; i <= n; i++) {
+            if (i % 5 == 0) {
+                sum = sum + i;
+            }
+        }
+        System.out.println(sum);
+    }
+
+    static void prodEvenTwoDigit(Scanner in) {
+        int n = in.nextInt();
+        long product = 1;
+        boolean hasNumbers = false;
+        for (int i = 10; i <= n; i++) {
+            if (i > 99) {
+                break;
+            }
+            if (i % 2 == 0) {
+                product = product * i;
+                hasNumbers = true;
+            }
+        }
+        if (hasNumbers) {
+            System.out.println(product);
+        } else {
+            System.out.println(0);
+        }
+    }
+
+    static void findMinMaxAvg(Scanner in) {
+        int n = in.nextInt();
+        if (n < 1) {
+            return;
+        }
+        int min = 1;
+        int max = n;
+        int sum = 0;
+        for (int i = 1; i <= n; i++) {
+            sum = sum + i;
+        }
+        double avg = (double) sum / n;
+        System.out.println(min);
+        System.out.println(max);
+        System.out.println(avg);
+    }
+
+    static void sumOfDigits(Scanner in) {
+        int num = in.nextInt();
+        if (num < 0) {
+            num = -num;
+        }
+        int sum = 0;
+        while (num > 0) {
+            sum = sum + (num % 10);
+            num = num / 10;
+        }
+        System.out.println(sum);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println(checkEven(6));
+        System.out.println(checkSign(-5));
+        System.out.println(checkRange(7));
+        System.out.println(checkDiv5And7(35));
+        System.out.println(checkSecondDigitSeven(974));
+        System.out.println(isInsideCircle(1, 4, 3));
+        System.out.println(findMax(4, 12, 8));
+        System.out.println(checkLeapYear(2024));
+
+        showNumbers();
+        showFirstDigit(5821);
+        runLoop();
+        drawSquare(4);
+
+        sumDivBy5(sc);
+        prodEvenTwoDigit(sc);
+        findMinMaxAvg(sc);
+        sumOfDigits(sc);
+
+        sc.close();
+    }
+}
