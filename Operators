@@ -1,0 +1,114 @@
+public class Operators {
+
+    public static void main(String[] args) {
+        int a = 8;
+        int b = 6;
+        System.out.println(a + b);
+        System.out.println(a * b);
+        System.out.println(a / b);
+        System.out.println(a - b);
+        System.out.println(a % b);
+
+        double c = 6.4;
+        double d = 0.03;
+        System.out.println(c + d);
+        System.out.println(c * d);
+        System.out.println(c / d);
+        System.out.println(c - d);
+        System.out.println(c % d);
+
+        int x = 2 * ((5 + 3) * 4 - 8);
+        int y = 2 * 5 + 3 * 4 - 8;
+        System.out.println(x);
+        System.out.println(y);
+
+        int e = 10;
+        int f = -88;
+        boolean n1 = true;
+        System.out.println(-e);
+        System.out.println(-f);
+        System.out.println(+e);
+        System.out.println(-e + 92);
+        System.out.println(!n1);
+        System.out.println(!(!n1));
+        System.out.println(e++);
+        System.out.println(--f);
+
+        int x1 = 3;
+        int y1 = ++x1 * 5 / x1-- + --x1;
+        System.out.println("x is " + x1);
+        System.out.println("y is " + y1);
+
+        int x2 = (int) 1.0;
+        short y2 = (short) 1921222;
+        System.out.println(2147483647 + 1);
+        long y3 = (x2 = 3);
+        boolean a1 = false;
+        boolean b1 = (a1 = true);
+        System.out.println(x2);
+        System.out.println(y2);
+        System.out.println(y3);
+        System.out.println(b1);
+
+        int rx = 10;
+        int ry = 20;
+        System.out.println(rx < ry);
+        System.out.println(rx <= ry);
+        System.out.println(rx >= ry);
+        System.out.println(rx > ry);
+
+        float fy = 2.1f;
+        byte bx = 5;
+        byte by = 10;
+        byte bz = (byte) (bx + by);
+        short sx = 10;
+        short sy = 3;
+        short sz = (short) (sx * sy);
+        long lx = 10;
+        int iy = 5;
+        iy = (int) (iy * lx);
+        System.out.println(fy);
+        System.out.println(bz);
+        System.out.println(sz);
+        System.out.println(iy);
+
+        int num1 = 10;
+        int num2 = 5;
+        int temp = num1;
+        num1 = num2;
+        num2 = temp;
+        System.out.println(num1 + " " + num2);
+
+        num1 = 10;
+        num2 = 5;
+        num1 = num1 + num2;
+        num2 = num1 - num2;
+        num1 = num1 - num2;
+        System.out.println(num1 + " " + num2);
+
+        int n = 100;
+        int sum = n * (n + 1) / 2;
+        System.out.println(sum);
+
+        int ba = 8;
+        int bb = 3;
+        System.out.println(ba & bb);
+        System.out.println(ba ^ bb);
+        System.out.println(ba | bb);
+        System.out.println(~ba);
+        System.out.println(true || (ba < 4));
+        System.out.println((bb >= 6) || (++ba <= 7));
+        System.out.println((ba < bb) ? ba : bb);
+        System.out.println(bb ^ bb);
+
+        System.out.println(10 << 2);
+        System.out.println(-10 << 3);
+        System.out.println(20 >> 2);
+        System.out.println(15 >> 3);
+
+        int val = 5;
+        System.out.println(val << 3);
+        System.out.println(val << 4);
+    }
+}
+```[cite: 14, 15, 16, 17, 18]
