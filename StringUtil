@@ -1,0 +1,133 @@
+
+public class StringUtil {
+
+    public static String combine(Object... values) {
+        StringBuilder result = new StringBuilder();
+
+        for (Object value : values) {
+            result.append(value);
+        }
+
+        return result.toString();
+    }
+
+    public static void displayWords(String str) {
+        String[] words = str.trim().split("\\s+");
+
+        for (String word : words) {
+            System.out.println(word);
+        }
+    }
+
+    public static String reverseText(String str) {
+        return new StringBuilder(str).reverse().toString();
+    }
+
+    public static int findOccurrences(String line, String token) {
+        if (token == null || token.isEmpty()) {
+            return 0;
+        }
+
+        int count = 0;
+        int index = 0;
+
+        while ((index = line.indexOf(token, index)) != -1) {
+            count++;
+            index++;
+        }
+
+        return count;
+    }
+
+    public static String makeUpper(String str) {
+        StringBuilder result = new StringBuilder(str);
+
+        for (int i = 0; i < result.length(); i++) {
+            result.setCharAt(i, Character.toUpperCase(result.charAt(i)));
+        }
+
+        return result.toString();
+    }
+
+    public static String addStars(String str) {
+        StringBuilder result = new StringBuilder(str);
+
+        while (result.length() < 20) {
+            result.append("*");
+        }
+
+        return result.toString();
+    }
+
+    public static String deleteLetterA(String str) {
+        StringBuilder result = new StringBuilder(str);
+
+        for (int i = result.length() - 1; i >= 0; i--) {
+            if (result.charAt(i) == 'a') {
+                result.deleteCharAt(i);
+            }
+        }
+
+        return result.toString();
+    }
+
+    public static String changeLetterA(String str) {
+        StringBuilder result = new StringBuilder(str);
+
+        for (int i = 0; i < result.length(); i++) {
+            if (result.charAt(i) == 'a') {
+                result.setCharAt(i, '*');
+            }
+        }
+
+        return result.toString();
+    }
+
+    public static String getLongestWord(String str) {
+        String[] words = str.split("\\s+");
+        String longest = "";
+
+        for (String word : words) {
+            if (word.length() > longest.length()) {
+                longest = word;
+            }
+        }
+
+        return longest;
+    }
+
+    public static int getCharPosition(String str, String line) {
+        return line.indexOf(str.charAt(0));
+    }
+
+    public static void showSubstring(String line, int n) {
+        if (n >= 0 && n <= line.length()) {
+            System.out.println(line.substring(0, n));
+        }
+    }
+
+    public static void showSubstring(StringBuilder line, int n) {
+        if (n >= 0 && n <= line.length()) {
+            System.out.println(line.substring(0, n));
+        }
+    }
+
+    public static boolean checkString(String str) {
+        return str != null;
+    }
+
+    public static String getLongestPart(String str) {
+        String[] parts = str.split(",");
+        String longest = "";
+
+        for (String part : parts) {
+            part = part.trim();
+
+            if (part.length() > longest.length()) {
+                longest = part;
+            }
+        }
+
+        return longest;
+    }
+}
